@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#08080b">
+    <meta name="description" content="Every kind of beautiful. A little garden of flowers, made with love and just for you.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Every kind of beautiful · For you, my love</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2308080b'/%3E%3Cg fill='%23ec617e'%3E%3Cellipse cx='32' cy='21' rx='7' ry='16'/%3E%3Cellipse cx='32' cy='21' rx='7' ry='16' transform='rotate(60 32 32)'/%3E%3Cellipse cx='32' cy='21' rx='7' ry='16' transform='rotate(120 32 32)'/%3E%3Cellipse cx='32' cy='21' rx='7' ry='16' transform='rotate(180 32 32)'/%3E%3Cellipse cx='32' cy='21' rx='7' ry='16' transform='rotate(240 32 32)'/%3E%3Cellipse cx='32' cy='21' rx='7' ry='16' transform='rotate(300 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ead68e'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <script src="garden.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <div class="experience">
+      <header class="topbar">
+        <a class="wordmark" href="../" aria-label="A little love. Visit your first bouquet.">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 16C7-3 25-3 16 16ZM16 16C28-1 37 15 16 16ZM16 16C37 17 28 33 16 16ZM16 16C25 35 7 35 16 16ZM16 16C4 33-5 17 16 16ZM16 16C-5 15 4-1 16 16Z" stroke="currentColor" stroke-width=".9"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg>
+          <span>a little love.</span>
+        </a>
+        <div class="topbar-actions">
+          <button id="motion-toggle" class="text-button" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg><span>Pause motion</span></button>
+          <span class="action-divider" aria-hidden="true"></span>
+          <button id="open-note" class="text-button note-button" type="button" aria-haspopup="dialog" aria-controls="love-note"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="m3 5.5 7 5 7-5"/></svg><span>A note for you</span></button>
+        </div>
+      </header>
+
+      <main class="garden-experience" aria-labelledby="main-heading">
+        <div class="garden-heading">
+          <p id="recipient" class="eyebrow">For you, my love</p>
+          <h1 id="main-heading">Every kind of <em>beautiful.</em></h1>
+          <p class="subtitle">A different flower. The same feeling.</p>
+        </div>
+
+        <div id="garden-stage" class="garden-stage" tabindex="0" role="group" aria-label="Interactive flowers. Drag or use the arrow keys to turn your bouquet.">
+          <div class="stage-halo" aria-hidden="true"></div>
+          <canvas id="garden" role="img" aria-label="A glowing bouquet of red lilies, drawn from thousands of tiny points.">A bouquet of red lilies, with bright petals and graceful green stems. Choose another flower below.</canvas>
+          <span class="stage-detail detail-left" aria-hidden="true">Made of little moments</span>
+          <span class="stage-detail detail-right" aria-hidden="true">Always in bloom</span>
+          <noscript><p class="no-script">A whole garden, just for you.<br>Enable JavaScript to watch it bloom.</p></noscript>
+        </div>
+
+        <div class="garden-controls">
+          <p class="interaction-hint"><svg viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="m5 4-3 4 3 4M17 4l3 4-3 4M2 8h18"/></svg><span>Drag to turn <span class="hint-dot" aria-hidden="true">·</span> Choose a flower</span></p>
+          <div class="flower-picker" role="group" aria-label="Choose your flowers">
+            <button type="button" class="flower-choice" data-flower="pink-lily" aria-pressed="false"><span class="swatch swatch-pink" aria-hidden="true"></span><span>Pink lily</span></button>
+            <button type="button" class="flower-choice" data-flower="red-lily" aria-pressed="true"><span class="swatch swatch-red" aria-hidden="true"></span><span>Red lily</span></button>
+            <button type="button" class="flower-choice" data-flower="white-lily" aria-pressed="false"><span class="swatch swatch-white" aria-hidden="true"></span><span>White lily</span></button>
+            <button type="button" class="flower-choice" data-flower="sunflower" aria-pressed="false"><span class="swatch swatch-gold" aria-hidden="true"></span><span>Sunflower</span></button>
+            <button type="button" class="flower-choice" data-flower="blue-orchid" aria-pressed="false"><span class="swatch swatch-blue" aria-hidden="true"></span><span>Blue orchid</span></button>
+          </div>
+          <button id="bloom-again" class="text-button replay-button" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 7a6.4 6.4 0 1 0 .5 5M16 3v4h-4"/></svg><span>Bloom again</span></button>
+        </div>
+      </main>
+
+      <footer class="page-footer"><span>Made with <span class="heart" aria-label="love">♡</span>, for you</span><span class="footer-thought">In every color, it’s still you.</span></footer>
+    </div>
+
+    <dialog id="love-note" class="love-note" aria-labelledby="note-heading">
+      <button id="close-note" class="close-note" type="button" aria-label="Close your note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div class="note-ornament" aria-hidden="true">♡</div>
+      <p class="note-eyebrow">A little thing I wanted you to know</p>
+      <h2 id="note-heading">My favorite person,</h2>
+      <div data-note-body>
+        <p>There are so many beautiful things in this world. Somehow, all my favorite ones remind me of you.</p>
+        <p>So I made you a little garden. Pick any flower, any color — every one is just another way of saying how much you mean to me.</p>
+        <p class="note-closing">I’d choose you, in every season.</p>
+      </div>
+      <p class="note-signature">With all my love <span aria-hidden="true">♡</span></p>
+    </dialog>
+    <p id="announcement" class="visually-hidden" role="status" aria-live="polite"></p>
+  </body>
+</html>
