@@ -216,15 +216,20 @@
     // Canvas fallback keeps the gift available on browsers without WebGL.
     const fallback=document.createElement('canvas');canvas.replaceWith(fallback);
     fallback.id='bouquet';fallback.setAttribute('aria-label',canvas.getAttribute('aria-label')||'A bouquet of pink lilies');
+    fallback.setAttribute('role','img');fallback.textContent=canvas.textContent;
     const ctx=fallback.getContext('2d');
     draw=(growth)=>{
       if(!ctx)return;
       fallback.width=canvas.width;fallback.height=canvas.height;ctx.clearRect(0,0,fallback.width,fallback.height);
       const s=Math.min(height*.18,width*.30)*dpr;
       for(let i=0;i<data.length;i+=16){
-        const x=data[i]*Math.cos(turn)+data[i+2]*Math.sin(turn),z=-data[i]*Math.sin(turn)+data[i+2]*Math.cos(turn);
+        let g=Math.max(0,Math.min(1,(growth-data[i+7])/.48));g=g*g*(3-2*g);
+        if(g===0)continue;
+        const gx=data[i]*(.25+.75*g),gz=data[i+2]*(.25+.75*g),gy=-1.8+(data[i+1]+1.8)*g;
+        const x=gx*Math.cos(turn)+gz*Math.sin(turn),rz=-gx*Math.sin(turn)+gz*Math.cos(turn);
+        const y=gy*Math.cos(tilt)-rz*Math.sin(tilt),z=gy*Math.sin(tilt)+rz*Math.cos(tilt);
         const p=6.7/(6.7-z);ctx.fillStyle=`rgb(${data[i+3]*255} ${data[i+4]*255} ${data[i+5]*255})`;
-        ctx.fillRect(fallback.width/2+x*s*p,fallback.height/2-(data[i+1]-.12)*s*p,1.25*dpr,1.25*dpr);
+        ctx.globalAlpha=g;ctx.fillRect(fallback.width/2+x*s*p,fallback.height/2-(y-.12)*s*p,1.25*dpr,1.25*dpr);
       }
     };
   }
