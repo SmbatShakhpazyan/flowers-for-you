@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100d10">
+    <meta name="description" content="A little bouquet of flowers that will never fade. Made with love, just for you.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>For you, my love · Forever in bloom</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23100d10'/%3E%3Cg fill='%23e7a9b8'%3E%3Cellipse cx='32' cy='22' rx='7' ry='15'/%3E%3Cellipse cx='32' cy='22' rx='7' ry='15' transform='rotate(60 32 32)'/%3E%3Cellipse cx='32' cy='22' rx='7' ry='15' transform='rotate(120 32 32)'/%3E%3Cellipse cx='32' cy='22' rx='7' ry='15' transform='rotate(180 32 32)'/%3E%3Cellipse cx='32' cy='22' rx='7' ry='15' transform='rotate(240 32 32)'/%3E%3Cellipse cx='32' cy='22' rx='7' ry='15' transform='rotate(300 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='5' fill='%23fff2dd'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <script src="flowers.js" defer></script>
+  </head>
+  <body>
+    <div class="page-grain" aria-hidden="true"></div>
+    <div class="page-shell">
+      <header class="masthead">
+        <span class="wordmark">
+          <svg class="flower-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 16C7-3 25-3 16 16ZM16 16C28-1 37 15 16 16ZM16 16C37 17 28 33 16 16ZM16 16C25 35 7 35 16 16ZM16 16C4 33-5 17 16 16ZM16 16C-5 15 4-1 16 16Z" stroke="currentColor" stroke-width=".9"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+          a little love.
+        </span>
+        <span class="masthead-caption">A bouquet. A feeling. Forever.</span>
+      </header>
+
+      <main class="hero">
+        <section class="love-letter" aria-labelledby="main-heading">
+          <p class="eyebrow" id="recipient"><span aria-hidden="true"></span>For you, my love</p>
+          <h1 id="main-heading">Some flowers<br><em>never fade.</em></h1>
+          <p class="introduction">A little bouquet, made of a thousand tiny moments. Just like my love for you.</p>
+          <button class="note-button" id="open-note" type="button" aria-haspopup="dialog" aria-controls="love-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+            A note for you
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="letter-postscript">No occasion. Just you.</p>
+        </section>
+
+        <section class="bouquet-space" aria-label="Your forever bouquet">
+          <div class="bouquet-stage" id="bouquet-stage" tabindex="0" role="group" aria-label="Interactive bouquet. Drag or use the arrow keys to turn your flowers.">
+            <div class="bouquet-halo" aria-hidden="true"></div>
+            <canvas id="bouquet" aria-label="An animated bouquet of pink lilies, made from thousands of tiny points. Drag to turn it." role="img">A bouquet of soft pink lilies, wrapped with love. These flowers are always yours.</canvas>
+            <noscript><p class="no-script">A little bouquet, just for you. Enable JavaScript to watch your flowers bloom.</p></noscript>
+            <span class="bouquet-annotation" aria-hidden="true">Always in bloom</span>
+          </div>
+          <div class="bouquet-toolbar">
+            <p class="interaction-hint"><svg viewBox="0 0 20 16" fill="none" aria-hidden="true"><path d="m5 4-3 4 3 4M15 4l3 4-3 4M2 8h16"/></svg>Drag to turn your bouquet</p>
+            <div class="bouquet-actions">
+              <button id="bloom-again" class="quiet-button" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 7a6.4 6.4 0 1 0 .5 5M16 3v4h-4"/></svg><span>Bloom again</span></button>
+              <span class="toolbar-divider" aria-hidden="true"></span>
+              <button id="motion-toggle" class="quiet-button motion-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg><span>Pause motion</span></button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span>Made with <span class="heart" aria-label="love">♡</span>, for you</span>
+        <span class="footer-aside">A small thing. An endless feeling.</span>
+      </footer>
+    </div>
+
+    <dialog id="love-note" class="love-note" aria-labelledby="note-heading">
+      <button id="close-note" class="close-note" type="button" aria-label="Close your note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div class="note-ornament" aria-hidden="true">♡</div>
+      <p class="note-eyebrow">A few words, from my heart</p>
+      <h2 id="note-heading">My favorite person,</h2>
+      <div data-note-body>
+        <p>If I could give you a flower for every time you made me smile, you would have a garden that never ends.</p>
+        <p>So here’s a little piece of that garden. A reminder that you are loved, in the big moments and all the quiet ones in between.</p>
+        <p class="note-closing">You make my world bloom.</p>
+      </div>
+      <p class="note-signature">With all my love <span aria-hidden="true">♡</span></p>
+    </dialog>
+    <p id="announcement" class="visually-hidden" role="status" aria-live="polite"></p>
+  </body>
+</html>
